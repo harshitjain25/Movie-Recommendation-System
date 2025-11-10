@@ -1,5 +1,6 @@
 import streamlit as st
 import pickle
+import gzip
 import requests
 
 def fetch_poster(movie_id):
@@ -22,9 +23,14 @@ def recommend(movie):
     return recommended_movies,recommended_movies_poster        
     
     
-movies = pickle.load(open('movies.pkl.gz','rb'))
+# movies = pickle.load(open('movies.pkl.gz','rb'))
 
-similarity = pickle.load(open('similarity.pkl.gz','rb'))
+# similarity = pickle.load(open('similarity.pkl.gz','rb'))
+with gzip.open('movies.pkl.gz', 'rb') as f:
+    movies = pickle.load(f)
+
+with gzip.open('similarity.pkl.gz', 'rb') as f:
+    similarity = pickle.load(f)
 
 st.title('Movie Recommender System')
 
